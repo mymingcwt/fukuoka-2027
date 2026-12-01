@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九州初夏 2027｜福岡・熊本・霧島</title>
+<style>
+  :root {
+    --navy: #2B2D42; --indigo: #3D5A80; --moss: #4F6F52; --azalea: #C2185B;
+    --gold: #C8962A; --rust: #8B3A2A; --dark: #2C2C2C; --mid: #666; --gray: #F2F2F2;
+    --ok: #2E7D32; --warn: #B26A00; --over: #B23A2A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: linear-gradient(135deg, #EEF2F0 0%, #F7F3EC 50%, #F3EEF2 100%); min-height: 100vh; color: var(--dark); line-height: 1.6; }
+  a { color: var(--indigo); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, var(--indigo) 55%, var(--moss) 100%); color: #fff; padding: 44px 20px 34px; text-align: center; }
+  .hero-emoji { font-size: 44px; }
+  .hero h1 { font-size: clamp(24px, 5vw, 40px); font-weight: 800; letter-spacing: 2px; margin-top: 6px; }
+  .hero .subtitle { font-size: clamp(13px, 2.5vw, 17px); opacity: .85; margin-top: 8px; }
+  .hero .dates { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); border-radius: 30px; padding: 7px 22px; margin-top: 16px; font-size: 14px; }
+  .draft { display: inline-block; margin-top: 10px; font-size: 12px; background: var(--gold); border-radius: 6px; padding: 2px 10px; font-weight: 700; }
+
+  .bar { color: #fff; padding: 11px 16px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; font-size: 13px; font-weight: 600; }
+  .bar.flight { background: linear-gradient(90deg, #6B4F3A, #9C7350); }
+  .bar.drive { background: linear-gradient(90deg, #8B3A2A, #B04A35); }
+
+  .card { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-top: 16px; }
+  .card h2 { font-size: 16px; color: var(--navy); margin-bottom: 10px; }
+  .card p, .card li { font-size: 13.5px; }
+  .card ul { padding-left: 20px; }
+  .note { font-size: 12px; color: var(--mid); margin-top: 8px; }
+
+  .tabs { display: flex; gap: 8px; margin-top: 22px; position: sticky; top: 0; z-index: 5; padding: 8px 0; background: rgba(247,243,236,.92); backdrop-filter: blur(4px); }
+  .tab { flex: 1; padding: 11px 10px; border-radius: 12px; border: 2px solid #ddd; background: #fff; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--mid); text-align: center; }
+  .tab small { display: block; font-weight: 500; font-size: 11.5px; margin-top: 2px; }
+  .tab.active { border-color: var(--indigo); color: var(--indigo); background: #EEF3F9; }
+  .plan { display: none; } .plan.active { display: block; }
+
+  /* nights track */
+  .track { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
+  .night { border-radius: 8px; padding: 6px 2px; text-align: center; font-size: 10px; font-weight: 700; border: 1.5px solid transparent; }
+  .night .d { font-size: 11.5px; } .night .w { opacity: .7; font-weight: 500; } .night .p { margin-top: 2px; font-size: 10.5px; line-height: 1.25; }
+  .c-kuma { background: #E8EAF6; color: #303F9F; border-color: #9FA8DA; }
+  .c-aso  { background: #F1F8E9; color: #558B2F; border-color: #C5E1A5; }
+  .c-onsen{ background: #FFF3E0; color: #BF5B00; border-color: #FFCC80; }
+  .c-hito { background: #E0F7FA; color: #00838F; border-color: #80DEEA; }
+  .c-taka { background: #EFEBE9; color: #5D4037; border-color: #BCAAA4; }
+  .c-miya { background: #E3F2FD; color: #1565C0; border-color: #90CAF9; }
+  .c-kai  { background: #FCE4EC; color: var(--azalea); border-color: #F48FB1; }
+  .c-fuk  { background: #E8F5E9; color: var(--ok); border-color: #A5D6A7; }
+  .work { box-shadow: inset 0 -3px 0 var(--gold); }
+  @media (max-width: 640px) { .track { grid-template-columns: repeat(6, 1fr); } }
+
+  /* skeleton table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+  th { background: #F7F7F7; font-size: 12px; color: var(--mid); white-space: nowrap; }
+  td.dt { white-space: nowrap; font-weight: 700; color: var(--indigo); }
+  td .drv { display: inline-block; font-size: 11px; background: #FBE9E7; color: var(--rust); border-radius: 10px; padding: 0 7px; margin-left: 4px; white-space: nowrap; }
+  .tbl-wrap { overflow-x: auto; }
+
+  /* stay sections */
+  .stay { background: #fff; border-radius: 16px; margin-top: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.06); overflow: hidden; }
+  .stay-head { padding: 12px 18px; color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline; }
+  .stay-head .nm { font-weight: 800; font-size: 15.5px; }
+  .stay-head .ns { font-size: 12.5px; opacity: .9; }
+  .stay-body { padding: 6px 18px 14px; }
+  .stay-intro { font-size: 12.5px; color: var(--mid); margin: 6px 0 4px; }
+  .hotel { border-top: 1px dashed #e6e6e6; padding: 10px 0; }
+  .hotel:first-of-type { border-top: none; }
+  .h-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .h-name { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+  .h-jp { font-size: 12px; color: var(--mid); }
+  .pill { font-size: 11px; border-radius: 20px; padding: 1px 8px; font-weight: 700; }
+  .pick { background: var(--gold); color: #fff; }
+  .b-in { background: #E8F5E9; color: var(--ok); }
+  .b-edge { background: #FFF3E0; color: var(--warn); }
+  .b-over { background: #FBE9E7; color: var(--over); }
+  .b-tbd { background: #F0F0F0; color: #777; }
+  .h-desc { font-size: 13px; margin-top: 4px; }
+  .h-meta { font-size: 12px; color: var(--mid); margin-top: 3px; }
+  .fixed { background: #FCE4EC; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #6d1035; margin-top: 8px; }
+
+  .todo-list li { margin: 4px 0; }
+  .booking-card { border-left: 4px solid var(--ok); }
+  .bk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .bk-item { background: #F0FAF0; border-left: 3px solid #66BB6A; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
+  .bk-item.warn { background: #FBE9E7; border-left-color: var(--rust); }
+  .bk-item .k { color: var(--mid); font-size: 11px; }
+  .bk-item .v { font-weight: 700; color: var(--dark); }
+  .bk-item.warn .v { color: var(--rust); }
+  .bk-title { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--mid); border-bottom: 1px solid #eee; padding: 6px 0 2px; }
+  footer { text-align: center; font-size: 12px; color: var(--mid); padding: 30px 0 40px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-emoji">🚗🌺♨️</div>
+  <h1>九州初夏 2027</h1>
+  <div class="subtitle">福岡・熊本・阿蘇・霧島（界 霧島）｜小曹 & Karen</div>
+  <div class="dates">2027/5/25（二）→ 6/5（六）・12 天 11 夜</div><br>
+  <span class="draft">v4 界 霧島＋人吉 鍋屋已訂</span>
+</header>
+
+<div class="bar flight">
+  <span>✈️ 去程 JX840｜5/25（二）09:35 桃園 → <b>13:05 福岡</b></span>
+  <span>✈️ 回程 JX841｜6/5（六）<b>14:15 福岡</b> → 15:45 桃園</span>
+</div>
+<div class="bar drive">
+  <span>🚗 全程自駕：5/25 福岡機場取車 → 6/5 機場還車（或 6/3 晚先在市區還）</span>
+  <span>📄 台灣駕照＋日文譯本</span>
+</div>
+
+<main class="wrap">
+
+  <section class="card booking-card">
+    <h2>✅ 已確認的訂位・訂房</h2>
+    <div class="bk-grid">
+      <div class="bk-title">✈️ 機票（星宇，訂位代號 5MCWYK）</div>
+      <div class="bk-item"><div class="k">去程</div><div class="v">JX840｜5/25（二）09:35 桃園 → 13:05 福岡</div></div>
+      <div class="bk-item"><div class="k">回程</div><div class="v">JX841｜6/5（六）14:15 福岡 → 15:45 桃園</div></div>
+      <div class="bk-item"><div class="k">託運行李</div><div class="v">每人 1 件</div></div>
+
+      <div class="bk-title">♨️ 人吉溫泉 鍋屋（舊名：鍋屋本館）・5/29（六）～5/30（日）1 晚</div>
+      <div class="bk-item"><div class="k">房型</div><div class="v">半套房和洋室「UGUISU」附溫泉風呂・禁煙・大人 2 名</div></div>
+      <div class="bk-item"><div class="k">餐食</div><div class="v">只含早餐（晚餐自理）</div></div>
+      <div class="bk-item"><div class="k">Check-in / Check-out</div><div class="v">15:00～21:00 ／ 10:00 前</div></div>
+      <div class="bk-item"><div class="k">費用</div><div class="v">¥44,550（方案價 ¥49,500－點數折抵 ¥4,950）＋溫泉稅每人 ¥150 現場付</div></div>
+      <div class="bk-item"><div class="k">付款・訂單</div><div class="v">一休 IKYU.com 信用卡已付・IY1755036290</div></div>
+      <div class="bk-item"><div class="k">聯絡</div><div class="v">☎ +81-966-22-3131</div></div>
+      <div class="bk-item warn"><div class="k">取消規定</div><div class="v">5/14 前免費・5/15 起收 10%・5/22 起 30%・5/27 起 50%・5/28 起 80%・當天或沒到 100%</div></div>
+
+      <div class="bk-title">♨️ 界 霧島（星野集團）・5/30（日）～6/1（二）2 晚</div>
+      <div class="bk-item"><div class="k">房型</div><div class="v">特別室（定員 3 名）・大人 2 名</div></div>
+      <div class="bk-item"><div class="k">餐食</div><div class="v">含晚餐＋早餐（2 晚）</div></div>
+      <div class="bk-item"><div class="k">Check-in / Check-out</div><div class="v">14:30 起 ／ 11:00 前</div></div>
+      <div class="bk-item"><div class="k">費用</div><div class="v">¥167,250（5/30 ¥85,800＋5/31 ¥80,850＋入湯稅 ¥600）</div></div>
+      <div class="bk-item"><div class="k">付款</div><div class="v">信用卡已付清・90 天前預約優惠</div></div>
+      <div class="bk-item"><div class="k">預約呼出番號</div><div class="v">KKSWAD278720</div></div>
+      <div class="bk-item"><div class="k">晚餐時段</div><div class="v">17:30 或 19:30 兩梯，可事先在預約頁指定</div></div>
+      <div class="bk-item warn"><div class="k">取消規定</div><div class="v">4/20～5/22 取消收 10%・5/23 起收 30%・未到 100%・變更或取消另收手續費 ¥1,000</div></div>
+      <div class="bk-item"><div class="k">聯絡</div><div class="v">界 預約中心 050-3134-8092（9:30–18:00）</div></div>
+    </div>
+    <p class="note">🔑 界 霧島的預約密碼、一休的驗證碼都沒有放在網頁上，請看「交通、訂房等確認資料」資料夾裡的確認信 PDF。用預約呼出番號＋密碼登入星野官網預約頁，可以指定晚餐時段、加訂活動、索取收據。</p>
+  </section>
+
+  <section class="card">
+    <h2>🧭 v2 更新重點</h2>
+    <ul>
+      <li>改成<b>全程自駕</b>，所以路線不必再遷就鐵路。</li>
+      <li><b>界 霧島 5/30（日）、5/31（一）兩晚 ✅ 已訂（v3）</b>，5/31 Karen 在界 霧島工作（全館免費 WiFi）。</li>
+      <li><b>福岡最後 4 晚（6/1～6/4）</b>，有 3 個完整天加上 6/5 上午。</li>
+      <li>前 5 晚有兩個方案：<b>方案 1 熊本・阿蘇・黒川・人吉</b>（輕鬆）、<b>方案 2 加上高千穗・宮崎</b>（景點多、車程長）。</li>
+    </ul>
+    <p class="note">💰 住宿預算：每晚一間 NT$4,000～5,000 ≒ <b>¥19,000～24,000（兩人合計）</b>，以 1 TWD ≒ 4.8 JPY 估算。標籤說明：<span class="pill b-in">預算內</span> ≤¥24k、<span class="pill b-edge">略超</span> ¥24–30k、<span class="pill b-over">超預算</span> &gt;¥30k、<span class="pill b-tbd">待查</span>。表上的價格是各訂房網的「起價」參考（不同日期查到的），2027/5 的實際價格要等開放訂房後再比。溫泉旅館如果含早晚餐，幾乎都會超出這個預算，所以另外標示「純住宿」或「含早餐」的方案。</p>
+  </section>
+
+  <div class="tabs">
+    <div class="tab active" data-plan="1">方案 1<small>熊本・阿蘇・黒川・人吉｜輕鬆</small></div>
+    <div class="tab" data-plan="2">方案 2<small>＋高千穗・宮崎｜景色多、車程長</small></div>
+  </div>
+
+  <!-- ================= PLAN 1 ================= -->
+  <section class="plan active" id="plan-1">
+    <div class="card">
+      <h2>🛏️ 方案 1｜11 晚配置</h2>
+      <div class="track">
+        <div class="night c-kuma"><div class="d">5/25</div><div class="w">二</div><div class="p">熊本</div></div>
+        <div class="night c-kuma"><div class="d">5/26</div><div class="w">三</div><div class="p">熊本</div></div>
+        <div class="night c-aso"><div class="d">5/27</div><div class="w">四</div><div class="p">阿蘇内牧</div></div>
+        <div class="night c-onsen"><div class="d">5/28</div><div class="w">五</div><div class="p">黒川</div></div>
+        <div class="night c-hito"><div class="d">5/29</div><div class="w">六</div><div class="p">✅人吉</div></div>
+        <div class="night c-kai"><div class="d">5/30</div><div class="w">日</div><div class="p">✅界霧島</div></div>
+        <div class="night c-kai work"><div class="d">5/31</div><div class="w">一</div><div class="p">✅界霧島</div></div>
+        <div class="night c-fuk"><div class="d">6/1</div><div class="w">二</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/2</div><div class="w">三</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/3</div><div class="w">四</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/4</div><div class="w">五</div><div class="p">福岡</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ 方案 1｜每日骨架</h2>
+      <div class="tbl-wrap"><table>
+        <tr><th>日期</th><th>主軸</th><th>住宿</th></tr>
+        <tr><td class="dt">5/25 二</td><td>13:05 落地 → 機場取車 → 熊本<span class="drv">🚗 約 1.5h</span>；傍晚看熊本城夜景</td><td>熊本</td></tr>
+        <tr><td class="dt">5/26 三</td><td>熊本城・水前寺成趣園・上通・並木坂</td><td>熊本（連住）</td></tr>
+        <tr><td class="dt">5/27 四</td><td>熊本 → 阿蘇：草千里ヶ浜・阿蘇神社・門前町<span class="drv">🚗 約 1.5h</span></td><td>阿蘇内牧温泉</td></tr>
+        <tr><td class="dt">5/28 五</td><td>大観峰晨景 → 鍋ヶ滝 → 黒川温泉 湯めぐり<span class="drv">🚗 約 1h</span></td><td>黒川温泉</td></tr>
+        <tr><td class="dt">5/29 六</td><td>黒川 → 菊池渓谷 → 人吉<span class="drv">🚗 約 3h（分段）</span>；15:00 起可 check-in，晚餐在人吉外食（要先訂位）</td><td>✅ 人吉温泉 鍋屋</td></tr>
+        <tr><td class="dt">5/30 日</td><td>10:00 前從鍋屋退房 → 青井阿蘇神社（國寶）→ 霧島神宮 → 14:30 起可 check-in 界 霧島<span class="drv">🚗 約 1.3h</span></td><td>✅ 界 霧島</td></tr>
+        <tr><td class="dt">5/31 一</td><td>💻 Karen 工作｜小曹：えびの高原・高千穂河原 看ミヤマキリシマ</td><td>界 霧島（連住）</td></tr>
+        <tr><td class="dt">6/1 二</td><td>霧島 → 福岡<span class="drv">🚗 約 3.5h</span>（中途在熊本吃午餐）</td><td>福岡</td></tr>
+        <tr><td class="dt">6/2 三</td><td>太宰府＋柳川（川下り、鰻魚蒸籠飯）</td><td>福岡</td></tr>
+        <tr><td class="dt">6/3 四</td><td>糸島海岸線 → 二見ヶ浦夕陽</td><td>福岡</td></tr>
+        <tr><td class="dt">6/4 五</td><td>福岡市區：大濠公園・赤坂咖啡・天神購物</td><td>福岡</td></tr>
+        <tr><td class="dt">6/5 六</td><td>上午博多散步 → 機場還車 → 14:15 起飛</td><td>—</td></tr>
+      </table></div>
+      <p class="note">每天開車大多 1～1.5 小時；最長的兩段是 5/29（可以停菊池渓谷分成兩段開）和 6/1 回福岡。</p>
+    </div>
+
+    <div class="stays" data-seq="kuma,aso,kurokawa,hitoyoshi,kai,fukuoka"></div>
+  </section>
+
+  <!-- ================= PLAN 2 ================= -->
+  <section class="plan" id="plan-2">
+    <div class="card" style="border-left:4px solid var(--rust)">
+      <p>⚠️ <b>方案 2 跟已訂的住宿衝突</b>：5/29（六）已經訂了人吉 鍋屋，但方案 2 這晚是住宮崎。目前以<b>方案 1</b> 為主，方案 2 先留著做參考。</p>
+    </div>
+    <div class="card">
+      <h2>🛏️ 方案 2｜11 晚配置</h2>
+      <div class="track">
+        <div class="night c-kuma"><div class="d">5/25</div><div class="w">二</div><div class="p">熊本</div></div>
+        <div class="night c-kuma"><div class="d">5/26</div><div class="w">三</div><div class="p">熊本</div></div>
+        <div class="night c-onsen"><div class="d">5/27</div><div class="w">四</div><div class="p">黒川</div></div>
+        <div class="night c-taka"><div class="d">5/28</div><div class="w">五</div><div class="p">高千穂</div></div>
+        <div class="night c-miya"><div class="d">5/29</div><div class="w">六</div><div class="p">宮崎</div></div>
+        <div class="night c-kai"><div class="d">5/30</div><div class="w">日</div><div class="p">✅界霧島</div></div>
+        <div class="night c-kai work"><div class="d">5/31</div><div class="w">一</div><div class="p">✅界霧島</div></div>
+        <div class="night c-fuk"><div class="d">6/1</div><div class="w">二</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/2</div><div class="w">三</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/3</div><div class="w">四</div><div class="p">福岡</div></div>
+        <div class="night c-fuk"><div class="d">6/4</div><div class="w">五</div><div class="p">福岡</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗺️ 方案 2｜每日骨架</h2>
+      <div class="tbl-wrap"><table>
+        <tr><th>日期</th><th>主軸</th><th>住宿</th></tr>
+        <tr><td class="dt">5/25 二</td><td>13:05 落地 → 機場取車 → 熊本<span class="drv">🚗 約 1.5h</span></td><td>熊本</td></tr>
+        <tr><td class="dt">5/26 三</td><td>熊本城・水前寺成趣園・上通</td><td>熊本（連住）</td></tr>
+        <tr><td class="dt">5/27 四</td><td>阿蘇：草千里・阿蘇神社 → 大観峰夕陽 → 黒川<span class="drv">🚗 約 2.5h（分段）</span></td><td>黒川温泉</td></tr>
+        <tr><td class="dt">5/28 五</td><td>黒川 → 高千穂峡（划船要預約）・天岩戸神社；晚上 20:00 看夜神楽<span class="drv">🚗 約 1.5h</span></td><td>高千穂</td></tr>
+        <tr><td class="dt">5/29 六</td><td>高千穂 → 宮崎：青島・鬼の洗濯板・鵜戸神宮<span class="drv">🚗 約 2.5–3h</span></td><td>宮崎（青島／シーガイア）</td></tr>
+        <tr><td class="dt">5/30 日</td><td>宮崎 → 霧島神宮 → 界 霧島<span class="drv">🚗 約 1.5h</span></td><td>界 霧島</td></tr>
+        <tr><td class="dt">5/31 一</td><td>💻 Karen 工作｜小曹：えびの高原・高千穂河原</td><td>界 霧島（連住）</td></tr>
+        <tr><td class="dt">6/1 二</td><td>霧島 → 福岡<span class="drv">🚗 約 3.5h</span></td><td>福岡</td></tr>
+        <tr><td class="dt">6/2–6/4</td><td>太宰府＋柳川／糸島夕陽／福岡市區（同方案 1）</td><td>福岡</td></tr>
+        <tr><td class="dt">6/5 六</td><td>機場還車 → 14:15 起飛</td><td>—</td></tr>
+      </table></div>
+      <p class="note">方案 2 少了阿蘇內牧和人吉，換成高千穗、宮崎海岸。5/27～5/30 連續 4 天每天換住宿，5/29 的車程最長；人吉的青井阿蘇神社就排不進去了。</p>
+    </div>
+
+    <div class="stays" data-seq="kuma,kurokawa2,takachiho,miyazaki,kai,fukuoka"></div>
+  </section>
+
+  <section class="card">
+    <h2>📋 下一步要決定</h2>
+    <ul class="todo-list">
+      <li>☑ 人吉 5/29 已訂鍋屋 → 行程以方案 1 為主</li>
+      <li>☐ 人吉 5/29（六）晚餐找餐廳並訂位（鍋屋方案只含早餐）</li>
+      <li>☐ 黒川那一晚要「純住宿＋外面吃」（預算內），還是奢侈一晚住含晚餐的旅館（約 ¥40,000 起）？</li>
+      <li>☐ 每站從候選中挑 1 間 → v3 開始逐日細排（餐廳、咖啡、攝影時段）</li>
+      <li>☐ 車要開到 6/5 在機場還，還是 6/3 晚上先在市區還？（福岡飯店停車一晚約 ¥1,500～3,000）</li>
+      <li>☐ 九州高速公路外國人周遊方案（KEP）試算</li>
+      <li>☑ 界 霧島已訂（特別室，¥167,250）</li>
+      <li>☐ 界 霧島：向預約中心確認特別室有適合 Karen 工作的桌子、連住兩晚的晚餐菜單；在預約頁指定晚餐時段（17:30 或 19:30）</li>
+    </ul>
+  </section>
+</main>
+
+<footer>v4｜2026/12/01｜界 霧島＋人吉 鍋屋已訂・其餘住宿尚未定案</footer>
+
+<script>
+const STAYS = {
+  kuma: {
+    name: '熊本市區', nights: '5/25–5/26・2 晚', color: '#3F51B5',
+    intro: '目標：看得到熊本城、房間寬敞；從市區晚上散步去看城的夜間點燈很方便。',
+    hotels: [
+      { pick: true, n: '熊本日航酒店', jp: 'ホテル日航熊本', b: 'b-in', bl: '預算內～略超',
+        d: '在上通入口旁，高樓層可以眺望熊本城和市街。標準雙床房約 33㎡（不同網站寫的面積略有出入），是熊本少見的大房間。',
+        m: '參考價 ¥7,900～19,300／人（兩人約 ¥15,800 起）・訂房時備註「熊本城側」', src: 'https://yado.knt.co.jp/planlist/S430015/?fgid=a4199' },
+      { n: 'KKR 熊本酒店', jp: 'KKRホテル熊本', b: 'b-in', bl: '預算內',
+        d: '就在熊本城二之丸旁，「ツイン キャッスルビュー」房型從房間就能看到城和夜間點燈。訂房網評價 4.5（1,300 多則評論）。',
+        m: '城景雙床房 23㎡・¥7,700～19,250／人・沒有大浴場・停車 ¥1,000／晚', src: 'https://yado.knt.co.jp/planlist/S430031/?fgid=a4247' },
+      { n: '熊本城堡酒店', jp: '熊本ホテルキャッスル', b: 'b-tbd', bl: '待查',
+        d: '城前的老牌飯店，部分房間面向熊本城。房型和面積要等下一版再確認。',
+        m: '兩人 ¥10,921 起（房型不明）', src: 'https://www.cocolocala.jp/hotels/24029' },
+      { mine: true, n: 'OMO5 熊本 by 星野集團', jp: 'OMO5熊本 by 星野リゾート', b: 'b-tbd', bl: '待查',
+        d: '2023 年 4 月開業，位於舊熊本 PARCO 原址（與商場「HAB@」同一棟），就在上通、下通商店街旁；館內有可以眺望熊本城的「凸凹テラス」。開業時就推出新型雙床房，OMO Ranger 也有帶路的周邊美食散步。',
+        m: '價格待查・路面電車「通町筋」站旁，熊本站搭電車約 17 分・Check-in 15:00／Check-out 11:00・停車場要確認', src: 'https://kumanichi.com/articles/820498' },
+    ]
+  },
+  aso: {
+    name: '阿蘇 內牧溫泉', nights: '5/27・1 晚', color: '#558B2F',
+    intro: '內牧溫泉在阿蘇火山口盆地正中央，四周被外輪山圍繞；隔天一早開 15 分鐘就能到大観峰看雲海。',
+    hotels: [
+      { pick: true, n: '阿蘇廣場飯店', jp: '阿蘇プラザホテル', b: 'b-in', bl: '預算內',
+        d: '有看得到阿蘇五岳的客室和展望露天風呂，CP 值很高。',
+        m: '¥7,000～／人起・要確認五岳景觀的房型有沒有雙床', src: 'https://icotto.jp/hotels/1844' },
+      { n: '阿蘇飯店 一番館・二番館', jp: '阿蘇ホテル 一番館・二番館', b: 'b-tbd', bl: '待查',
+        d: '源泉掛流，露天風呂看得到阿蘇景色；評論提到客室有翻新。',
+        m: '價格待查', src: 'https://icotto.jp/hotels/1707' },
+      { n: '龜之井飯店 阿蘇', jp: '亀の井ホテル 阿蘇（パークリゾート）', b: 'b-edge', bl: '略超',
+        d: '被外輪山包圍的度假村型飯店，位置在宮地站附近，不在內牧。',
+        m: '¥12,870～／人', src: 'https://icotto.jp/hotels/1844' },
+    ]
+  },
+  kurokawa: {
+    name: '黒川溫泉', nights: '5/28・1 晚', color: '#BF5B00',
+    intro: '黒川最有趣的是買「入湯手形」（溫泉通行木牌）逛溫泉街。這裡的旅館含早晚餐的話，兩人幾乎都在 ¥40,000 以上，要守住預算就選「純住宿」，晚餐在溫泉街或南小國吃。',
+    hotels: [
+      { pick: true, n: '憩旅館', jp: 'いこい旅館', b: 'b-in', bl: '預算內（純住宿）',
+        d: '有入選「日本名湯百選」的露天風呂和「滝の湯」，就在溫泉街裡，散步去泡別家很方便。',
+        m: '純住宿 ¥21,780～／房（兩人）・晚餐要自己找', src: 'https://www.tour.ne.jp/j_hotel/25012/' },
+      { n: '黒川溫泉 三愛高原飯店', jp: '黒川温泉 三愛高原ホテル', b: 'b-edge', bl: '預算邊緣（含早晚餐）',
+        d: '在溫泉街外的高原上，開車方便、視野開闊；評論說是黒川少見平價又含早晚餐的選擇。',
+        m: '含早晚餐約 ¥12,000／人（資料較舊，要重新查）', src: 'https://onsen.nifty.com/ft-stay/kurokawa-onsen/' },
+      { n: '湯峽之響 優彩', jp: '湯峡の響き 優彩', b: 'b-over', bl: '超預算（奢侈一晚）',
+        d: '評論說客室寬敞，從陽台看得到溪谷和山景。如果想奢侈一晚，這間是房間最大、景觀最好的候選。',
+        m: '約 ¥38,000～（含餐，要確認是兩人合計還是一人）', src: 'https://jcation.com/hotel/prefecture-kumamoto/spot-kurokawaonsen/' },
+      { mine: true, n: '黒川溫泉 奧之湯', jp: '黒川温泉 旅館 奥の湯', b: 'b-over', bl: '超預算（含餐）',
+        d: '全 26 室，館內有 9 種溫泉（含女性專用露天、混浴露天）。新館「和洋室」是 8 疊和室加 10 疊洋室，附露台和客室露天風呂，房間很大。',
+        m: 'JTB 顯示兩人約 ¥55,000～73,000（房型不明）・需確認新館和洋室有沒有床', src: 'https://www.jalan.net/yad310876/' },
+      { mine: true, n: '黒川溫泉旅館 山河', jp: '黒川温泉 旅館 山河', b: 'b-over', bl: '超預算（含餐）',
+        d: '全 16 室，雜木林裡的秘湯風旅館；3 座包租風呂房客免費使用。房型從 8～10 疊、附內湯或露天風呂的房間，到獨棟「離れ」都有。評論都說溫泉很好、料理好評，但晚上照明偏暗。',
+        m: '訂房網兩人含早晚餐約 ¥40,000 起', src: 'https://www.jalan.net/yad320028/' },
+    ]
+  },
+  kurokawa2: null, // same as kurokawa but night 5/27
+  hitoyoshi: {
+    name: '人吉溫泉 鍋屋 ✅ 已訂', nights: '5/29（六）・1 晚', color: '#00838F', fixed: true,
+    html: `<div class="fixed" style="background:#E0F7FA;color:#004D55">♨️ <b>人吉溫泉 鍋屋（舊名：鍋屋本館）</b>・<b>半套房和洋室「UGUISU」附溫泉風呂・禁煙・含早餐</b><br>
+      ✅ 已訂（一休 IKYU.com，訂單 IY1755036290）・¥44,550 信用卡已付（方案價 ¥49,500－點數折抵 ¥4,950）・溫泉稅每人 ¥150 現場付<br>
+      🕒 Check-in 15:00～21:00／<b>Check-out 10:00 前</b>（比較早）・門禁 25:00<br>
+      🍽️ <b>方案只含早餐，5/29 晚餐要自己在人吉找</b>（星期六，建議先訂位）<br>
+      🚗 九州自動車道人吉 IC 開車約 6 分・JR 人吉站開車約 4 分・☎ +81-966-22-3131<br>
+      ⚠️ 5/14 前取消免費・5/15 起收 10%・5/22 起 30%・5/27 起 50%・5/28 起 80%・當天或沒到 100%（以 ¥49,500 計算）</div>`,
+    hotels: [
+      { pick: true, n: '清流山水花 鮎之里', jp: '清流山水花 あゆの里', b: 'b-in', bl: '預算內',
+        d: '人吉的代表性旅館，有球磨川河景房，2021 年整修後重新開業。じゃらん評價 4.5（1,500 多則評論）。',
+        m: '兩人 ¥18,700 起・有河景房型', src: 'https://www.jalan.net/kankou/spt_guide000000188587/yad/' },
+      { n: '鍋屋本館', jp: '人吉温泉 鍋屋本館', b: 'b-in', bl: '預算內',
+        d: '所有客室、大浴場和餐廳都看得到球磨川，對岸就是人吉城跡；評論都說房間寬敞，昭和天皇曾經入住。「セミスイート和洋室」有雙床，附可泡溫泉的檜風呂，從露台看得到城跡和河。',
+        m: '¥19,942 起（一般房）・セミスイート的價格待查', src: 'https://tabiiro.jp/yado/s/102072-hitoyoshi-nabeyahonkan/' },
+      { n: '翠嵐樓', jp: '旅館 翠嵐楼', b: 'b-tbd', bl: '待查（可能超預算）',
+        d: '人吉溫泉發源地的老旅館，就在球磨川畔。2020 年豪雨後長期停業，2023 年 2 月全面翻新重開，主打全室看得到球磨川，有 3 個不同泉溫的源泉掛流浴池。雙床房型：和モダン室 39㎡；デラックス洋室或和洋室 56㎡，附溫泉半露天風呂。Google 評價 4.4（461 則）。',
+        m: '價格待查・離溫泉街中心開車約 6 分鐘，有免費停車場（50 台）', src: 'https://www.suiranrou.jp/room/' },
+      { mine: true, n: '人吉旅館', jp: '人吉旅館', b: 'b-tbd', bl: '待查',
+        d: '1934 年創業，昭和初期木造兩層樓建築，列為國家登錄有形文化財，就在球磨川畔，大窗戶看得到球磨川。2020 年豪雨受災後重新開業。客室以數寄屋造和室為主，聽說也有放床的房間；評論中溫泉、服務的分數都很高。',
+        m: '價格待查・要確認有沒有床的和室（雙床）・別跟同樣是登錄文化財的「芳野旅館」搞混', src: 'https://www.jalan.net/yad316293/' },
+    ]
+  },
+  takachiho: {
+    name: '高千穗', nights: '5/28・1 晚', color: '#5D4037',
+    intro: '住在高千穗鎮上，晚上走路就能去高千穗神社看夜神楽（每晚 20:00），隔天一早去高千穗峡划船、避開人潮。',
+    hotels: [
+      { pick: true, n: 'Solest 高千穗飯店', jp: 'ソレスト高千穂ホテル', b: 'b-edge', bl: '略超',
+        d: '走路到高千穂神社約 5 分鐘，有標準雙床房，是鎮上設備最新的飯店之一。',
+        m: '¥13,750～／人（兩人約 ¥27,500 起）', src: 'https://www.jalan.net/yad376236/' },
+    ]
+  },
+  miyazaki: {
+    name: '宮崎（海岸）', nights: '5/29（六）・1 晚', color: '#1565C0',
+    intro: '這晚是星期六，價格會偏高。想看海、住大房間就選喜來登；想要預算內又看得到海就選青島。',
+    hotels: [
+      { pick: true, n: '喜來登 Grande 海洋度假飯店', jp: 'シェラトン・グランデ・オーシャンリゾート（シーガイア）', b: 'b-edge', bl: '略超',
+        d: '超高層度假飯店，評論說標準房就有 50㎡以上，從房間就能一望太平洋，是整趟旅程房間最大、景觀最好的選擇。',
+        m: '豪華雙床房 ¥14,000～／人（含早餐）・星期六可能更高', src: 'https://cdn.gltjp.com/en/directory/item/13064/' },
+      { n: 'ANA 假日酒店 宮崎度假村', jp: 'ANAホリデイ・イン リゾート宮崎', b: 'b-in', bl: '預算內',
+        d: '就在青島海灘前，3 樓展望溫泉大浴場看得到太平洋和青島；隔天去鵜戸神宮也順路。',
+        m: '¥7,310～／人', src: 'https://www.jalan.net/onsen/OSN_S_1935.html' },
+      { n: '宮崎觀光飯店', jp: '宮崎観光ホテル', b: 'b-in', bl: '預算內',
+        d: '在大淀川畔，有大浴場，走路就能到市區吃宮崎地雞、南蠻雞。',
+        m: '雙床房 ¥15,120～30,240', src: 'https://www.jalan.net/onsen/OSN_S_1935.html' },
+    ]
+  },
+  kai: {
+    name: '界 霧島 ✅ 已訂', nights: '5/30–5/31・2 晚', color: '#C2185B', fixed: true,
+    html: `<div class="fixed">♨️ <b>界 霧島</b>（星野集團）・<b>特別室（定員 3 名）・含早晚餐</b>・全 49 室、全室桜島景觀、13 景全景露天風呂・全館免費 WiFi<br>
+      ✅ 已訂・¥167,250（信用卡已付）・Check-in 14:30／Check-out 11:00・預約呼出番號 KKSWAD278720<br>
+      🍽️ 晚餐 17:30 或 19:30 兩梯，可事先指定・🚗 免費停車場・JR 霧島神宮駅開車約 15 分<br>
+      ⚠️ 4/20 起取消要收費（4/20～5/22 收 10%，5/23 起收 30%）・特別室的面積與設備還沒查證，向預約中心確認有沒有可以工作的桌子</div>`
+  },
+  fukuoka: {
+    name: '福岡市區', nights: '6/1–6/4・4 晚（建議同一間）', color: '#4F6F52',
+    intro: '住 4 晚，房間大小和交通最重要。中洲川端、天神一帶走路就能到屋台和咖啡店；有開車的話要注意停車費。',
+    hotels: [
+      { pick: true, n: '福岡大倉酒店', jp: 'ホテルオークラ福岡', b: 'b-tbd', bl: '待查',
+        d: '博多 Riverain 樓上，地鐵中洲川端站直通，天神、博多都很近。標準雙床房 28㎡，訂房網評價 4.7。',
+        m: '價格待查（要比較 4 晚連住方案）', src: 'https://yado.knt.co.jp/photo/S400037/' },
+      { n: '新大谷博多酒店', jp: 'ホテルニューオータニ博多', b: 'b-in', bl: '預算內～略超',
+        d: '所有房間都在 26.5㎡ 以上，位於渡辺通，走路可以到天神和藥院一帶的咖啡店。',
+        m: '一休顯示 ¥22,600 起', src: 'https://www.ikyu.com/kyushu/pr40/ct40002000/t122/' },
+      { n: '三井花園飯店 福岡中洲', jp: '三井ガーデンホテル福岡中洲', b: 'b-tbd', bl: '待查',
+        d: '2020 年開業，算新；最上層有大浴場，玻璃外是水景；走路可到中洲屋台。房間比較小。',
+        m: '價格、雙床房面積待查', src: 'https://digitalpr.jp/r/39766' },
+      { n: '福岡王子大飯店 百道濱', jp: '福岡プリンスホテル ももち浜', b: 'b-tbd', bl: '待查',
+        d: '所有房間都是海景，看得到博多灣夕陽；有開車的話停車方便，但離天神、博多比較遠。',
+        m: '價格待查', src: 'https://www.ikyu.com/kyushu/pr40/ct40002000/t122/' },
+    ]
+  }
+};
+STAYS.kurokawa2 = Object.assign({}, STAYS.kurokawa, { nights: '5/27・1 晚' });
+
+function renderStay(key) {
+  const s = STAYS[key];
+  let body;
+  if (s.fixed) {
+    body = s.html;
+  } else {
+    body = `<p class="stay-intro">${s.intro}</p>` + s.hotels.map(h => `
+      <div class="hotel">
+        <div class="h-top">${h.pick ? '<span class="pill pick">★ 首選</span>' : ''}${h.mine ? '<span class="pill" style="background:#5B3A7A;color:#fff">📌 你的口袋名單</span>' : ''}
+          <span class="h-name">${h.n}</span><span class="h-jp">${h.jp}</span>
+          <span class="pill ${h.b}">${h.bl}</span></div>
+        <div class="h-desc">${h.d}</div>
+        <div class="h-meta">💴 ${h.m}・<a href="${h.src}" target="_blank" rel="noopener">資料來源</a></div>
+      </div>`).join('');
+  }
+  return `<div class="stay"><div class="stay-head" style="background:${s.color}">
+      <span class="nm">🛏️ ${s.name}</span><span class="ns">${s.nights}</span></div>
+      <div class="stay-body">${body}</div></div>`;
+}
+document.querySelectorAll('.stays').forEach(el => {
+  el.innerHTML = '<div class="card" style="margin-bottom:-4px"><h2>🏨 每晚住宿候選</h2><p class="note" style="margin-top:0">★ 是我目前的首選；全部都還沒有訂。</p></div>' +
+    el.dataset.seq.split(',').map(renderStay).join('');
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.plan').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('plan-' + t.dataset.plan).classList.add('active');
+}));
+</script>
+</body>
+</html>
